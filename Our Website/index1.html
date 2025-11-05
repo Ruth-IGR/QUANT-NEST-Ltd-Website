@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuantNest Ltd | Inclusive Tech for Every Community</title>
+  <link rel="icon" href="Logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #0b1724;
+      --muted: #6b7280;
+      --primary: #0a3f66; /* navy accent - complements the logo */
+      --accent: #1f9d77; /* greenish accent */
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(11,23,36,0.06);
+      --radius: 12px;
+    }
+
+    .dark{
+      --bg: #041027;
+      --card: rgba(255,255,255,0.03);
+      --text: #e6f0fb;
+      --muted: rgba(230,240,251,0.7);
+      --primary: #66b5ff;
+      --accent: #38d39f;
+      --glass: rgba(255,255,255,0.04);
+      --shadow: 0 10px 30px rgba(1,5,12,0.6);
+    }
+
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.5;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    header{position:sticky;top:0;background:linear-gradient(180deg,var(--glass),transparent);backdrop-filter:blur(6px);z-index:40;padding:10px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand img{height:56px;width:auto;border-radius:10px}
+    .brand .title{font-weight:700;font-size:1.05rem}
+    .brand .tag{display:block;font-size:0.85rem;color:var(--muted);margin-top:2px}
+
+    .controls{display:flex;align-items:center;gap:8px}
+    .theme-toggle{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+    .theme-toggle i{font-size:1.05rem}
+
+    /* Hero */
+    .hero{padding:56px 0 40px;text-align:center}
+    .hero-card{background:var(--card);border-radius:18px;padding:28px;box-shadow:var(--shadow);display:block;margin:0 auto;max-width:960px}
+    .hero-top{display:flex;align-items:center;gap:18px;justify-content:center}
+    .hero h1{font-size:1.6rem;margin:8px 0 6px}
+    .hero p.lead{color:var(--muted);margin:0 0 12px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+    .btn{padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600;display:inline-block}
+    .btn-primary{background:var(--primary);color:white;box-shadow:0 6px 18px rgba(10,63,102,0.18)}
+    .btn-outline{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--text)}
+
+    /* Sections */
+    section{padding:48px 0}
+    .section-title{text-align:center;margin-bottom:18px}
+    .section-title h2{color:var(--primary);margin:6px 0;font-size:1.25rem}
+    .section-title p{color:var(--muted);margin:0}
+
+    .grid{display:grid;gap:20px}
+
+    /* About & Mission */
+    .about{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+    .about .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .about .image{height:260px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:600}
+
+    .mv-list{display:grid;gap:10px;padding-top:8px}
+    .mv-item{background:var(--card);padding:14px;border-radius:10px;box-shadow:var(--shadow)}
+    .mv-item h4{margin:0 0 6px}
+    .mv-item p{margin:0;color:var(--muted)}
+
+    /* Products */
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .prod{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+    .prod h3{margin:6px 0;color:var(--primary)}
+    .feature-list{list-style:none;padding:0;margin:8px 0 0}
+    .feature-list li{margin:6px 0;color:var(--muted);font-size:0.95rem}
+
+    /* Team */
+    .team-card{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:center}
+    .team-photo{width:100%;height:320px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:#000;display:flex;align-items:center;justify-content:center}
+    .team-photo img{width:100%;height:100%;object-fit:cover}
+    .team-summary{padding:14px;border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .skill{background:var(--glass);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:0.85rem}
+
+    /* Stats */
+    .stats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    .stat{background:var(--card);padding:14px;border-radius:12px;min-width:140px;box-shadow:var(--shadow);text-align:center}
+    .stat .num{font-weight:700;font-size:1.4rem;color:var(--primary)}
+    .stat .lbl{color:var(--muted)}
+
+    footer{padding:26px 0;text-align:center;color:var(--muted);font-size:0.95rem}
+
+    @media (max-width:880px){
+      .about{grid-template-columns:1fr}
+      .team-card{grid-template-columns:1fr}
+      .hero h1{font-size:1.25rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="container nav">
+        <a class="brand" href="#home">
+          <img src="Logo.jpg" alt="QuantNest Logo" id="brand-logo" />
+          <div>
+            <div class="title">QuantNest Ltd</div>
+            <div class="tag">Inclusive Tech for Every Community</div>
+          </div>
+        </a>
+
+        <div class="controls">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas" id="themeIcon"></i><span class="sr">Toggle</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero -->
+      <section id="home" class="hero">
+        <div class="hero-card">
+          <div class="hero-top">
+            <img src="Logo.jpg" alt="QuantNest" style="height:72px;border-radius:10px;box-shadow:var(--shadow);" />
+          </div>
+          <h1>Inclusive Tech for Every Community</h1>
+          <p class="lead">Bridging tradition and technology through inclusive fintech, AI analytics, and agri-tech solutions that empower people and strengthen local economies.</p>
+          <div class="cta-row">
+            <a href="#products" class="btn btn-primary">Explore Our Projects</a>
+            <a href="#team" class="btn btn-outline">Meet the Team</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About & Mission/Vision -->
+      <section id="about">
+        <div class="section-title">
+          <h2>About QuantNest</h2>
+          <p>Pioneering human-centered technology across Rwanda and beyond.</p>
+        </div>
+
+        <div class="about">
+          <div class="card">
+            <h3>Who we are</h3>
+            <p><strong>Founded 2025 — Kigali, Rwanda.</strong> QuantNest Ltd builds digital solutions that bridge tradition and innovation. We design inclusive tools in finance, agriculture, and education to ensure underserved communities can access and benefit from the digital economy.</p>
+
+            <div class="mv-list">
+              <div class="mv-item">
+                <h4>Our Vision</h4>
+                <p>To connect underserved communities to the digital economy with accessible, sustainable, and transformative technology solutions.</p>
+              </div>
+
+              <div class="mv-item">
+                <h4>Our Mission</h4>
+                <p>Our mission is to bridge the gap between tradition and technology by designing innovative, inclusive, and data-driven solutions that transform lives and drive national development.</p>
+              </div>
+
+              <div class="mv-item">
+                <h4>We are committed to</h4>
+                <ul style="margin:8px 0 0;padding-left:18px;color:var(--muted)">
+                  <li>Empowering underserved communities with modern digital financial tools for saving, investment, and growth.</li>
+                  <li>Leveraging AI and data analytics to solve real problems in finance, agriculture, and education.</li>
+                  <li>Promoting sustainable development while respecting local cultures.</li>
+                  <li>Building partnerships across government, private sector, and local innovators.</li>
+                  <li>Encouraging digital literacy and innovation among youth and small businesses.</li>
+                </ul>
+              </div>
+
+            </div>
+
+            <p style="margin-top:12px;color:var(--muted)"><em>“When technology serves people, communities grow stronger, economies expand, and opportunities multiply.”</em></p>
+
+          </div>
+
+          <div class="image">
+            <div style="padding:18px;text-align:center;max-width:320px">
+              <div style="font-size:1rem;margin-bottom:8px">We don’t just build software — we build bridges between innovation and inclusion.</div>
+              <div style="font-weight:700;font-size:0.95rem">QuantNest — a hub of African innovation</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section id="products">
+        <div class="section-title">
+          <h2>Projects</h2>
+          <p>Focused products that deliver measurable impact</p>
+        </div>
+
+        <div class="products">
+          <div class="prod">
+            <h3>UMURENGE WALLET</h3>
+            <div style="font-style:italic;color:var(--accent);margin-bottom:8px">Tradition Meets Technology</div>
+            <p style="margin:0 0 8px;color:var(--muted)">A digital microfinance platform designed to streamline access to microloans and savings for rural and urban unbanked populations.</p>
+            <ul class="feature-list">
+              <li>Mobile Money Integration (MTN & Airtel)</li>
+              <li>AI-powered credit scoring & fraud detection</li>
+              <li>Group finance (Ibimina) management</li>
+              <li>USSD, Mobile & Web access</li>
+            </ul>
+          </div>
+
+          <div class="prod">
+            <h3>IGIRE FARM</h3>
+            <div style="font-style:italic;color:var(--accent);margin-bottom:8px">Empowering Farmers, Securing Harvests</div>
+            <p style="margin:0 0 8px;color:var(--muted)">Digital tools for smallholder farmers: weather alerts, market access, microloans, and climate-smart guidance.</p>
+            <ul class="feature-list">
+              <li>SMS & app-based weather alerts</li>
+              <li>Crop-specific guidance & insurance access</li>
+              <li>Marketplace connectivity</li>
+            </ul>
+          </div>
+
+          <div class="prod">
+            <h3>FUTURE SOLUTIONS</h3>
+            <div style="font-style:italic;color:var(--accent);margin-bottom:8px">AI & Data for Social Good</div>
+            <p style="margin:0 0 8px;color:var(--muted)">Existing efforts will expand into education analytics, small-business insights, and partnership-driven pilots.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section id="team">
+        <div class="section-title">
+          <h2>Our Team</h2>
+          <p>A multidisciplinary team combining local knowledge and global expertise</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-photo">
+            <img src="Team.jpg" alt="QuantNest team photo" />
+          </div>
+
+          <div class="team-summary">
+            <h3>One team — many strengths</h3>
+            <p>QuantNest is made up of 10 passionate professionals with complementary expertise across fintech product design, backend & mobile engineering, machine learning & data science, agricultural extension and agronomy, UX/UI & visual design, impact measurement, business strategy, partnerships, and operations.</p>
+
+            <div style="margin-top:10px">Key strengths:</div>
+            <div class="skills">
+              <div class="skill">Fintech Product Design</div>
+              <div class="skill">AI & Data Science</div>
+              <div class="skill">Agri-Tech & Extension</div>
+              <div class="skill">Mobile & Backend Engineering</div>
+              <div class="skill">UX/UI Design</div>
+              <div class="skill">Partnerships & Policy</div>
+              <div class="skill">Impact Evaluation</div>
+              <div class="skill">Business Strategy</div>
+            </div>
+
+            <!-- <p style="margin-top:12px;color:var(--muted)">Want to meet us? Scan this QR and we’ll be happy to share pitch demos and pilot results during the judging session.</p> -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact / Stats -->
+      <section id="impact">
+        <div class="section-title">
+          <h2>Impact & Targets</h2>
+          <p>What we measure and aim to achieve</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="num">60%</div><div class="lbl">Baseline: reliance on traditional savings</div></div>
+          <div class="stat"><div class="num">70%</div><div class="lbl">Target reach for savings groups</div></div>
+          <div class="stat"><div class="num">30%</div><div class="lbl">Target uplift for farmers</div></div>
+          <div class="stat"><div class="num">2+</div><div class="lbl">Products launched (ongoing roadmap)</div></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:10px">
+          <div>📍 Kigali, Rwanda</div>
+          <div>✉️ info.quantnest@gmail.com</div>
+          <div>📞 +250 781 397 261</div>
+        </div>
+        <div style="color:var(--muted)">© 2025 QuantNest Ltd. All rights reserved. | TIN: 147002461</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Theme handling
+    const root = document.documentElement;
+    const app = document.querySelector('.app');
+    const toggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function setDark(dark){
+      if(dark){
+        document.body.classList.add('dark');
+        themeIcon.className = 'fas fa-sun';
+        localStorage.setItem('qn-theme','dark');
+      } else {
+        document.body.classList.remove('dark');
+        themeIcon.className = 'fas fa-moon';
+        localStorage.setItem('qn-theme','light');
+      }
+    }
+
+    // initialize
+    const saved = localStorage.getItem('qn-theme');
+    if(saved === 'dark') setDark(true);
+    else setDark(false);
+
+    toggle.addEventListener('click',()=>{
+      const isDark = document.body.classList.contains('dark');
+      setDark(!isDark);
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
